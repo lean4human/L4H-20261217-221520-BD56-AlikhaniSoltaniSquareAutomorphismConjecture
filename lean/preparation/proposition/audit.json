@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A vertex has distance zero from itself and is still excluded from adjacency in the square. Vertices at distance one or two are adjacent in the square. Distance greater than two, including infinite distance across components when using the definition on a disconnected graph, excludes adjacency.",
+      "clause": "graph-square-and-automorphism-action",
+      "conclusion": "Set equality gives the exact permutation-group equality in the paper because both groups have the same permutation composition and act on the same vertices. Original automorphisms preserve shortest-path distances and therefore give square automorphisms.",
+      "definitions": "Square adjacency requires distinct vertices and shortest-path distance at most two in the original graph. The automorphism set consists of the underlying vertex permutations of graph isomorphisms from a graph to itself. Those permutations preserve and reflect the adjacency relation.",
+      "dependencies": "The target builds a Mathlib simple graph with symmetry from distance symmetry and looplessness from the distinctness check. It uses graph isomorphisms and their underlying equivalences. Mathlib defines eccentricity by taking the supremum of distances, radius by taking the infimum of eccentricities, and extended diameter by taking their supremum. The extrema are the stated minimum and maximum on this domain.",
+      "hypotheses": "The original paper takes a finite simple graph. Finiteness is an instance parameter in each universal clause. Mathlib's connectedness includes nonemptiness. The distance, eccentricity, radius and diameter definitions use extended natural numbers, and every pair has a finite distance on the connected finite domain.",
+      "nonvacuity": "In the counterexample, vertices one and six are at distance two, so they are adjacent in the square. Their preimages under the cited permutation are vertices zero and six, which are adjacent already in the original graph. This pair detects a difference in the two permutation sets.",
+      "quantifiers": "The square is defined for any simple graph on the given vertex type, and every candidate automorphism is a permutation of that same type. Both conjecture clauses apply those definitions to a finite connected graph.",
+      "scope_and_credit": "The graph and permutation-group conventions come from Section 1, pages 1–2. Theorem 2.2(i), page 3, gives the inclusion from original to square automorphisms. English and Simplified Chinese agree on the common vertices, the distance cutoff, and equality of permutations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound is strict and excludes radius equal to diameter. The upper bound is inclusive. Radius zero, one, or two cannot satisfy both comparisons. Radius three and diameter four realize the smallest feasible pair and attain the upper bound.",
+      "clause": "clause-i",
+      "conclusion": "Under these hypotheses clause (i) asserts equality of the two vertex permutation sets. The fixed witness makes the sets unequal.",
+      "definitions": "Radius measures the smallest vertex eccentricity and diameter measures the largest, in the original graph. The chained inequality in the source and both language versions is represented by two Lean hypotheses.",
+      "dependencies": "The pinned proof applies the universal statement to the seven-vertex graph, supplies connectedness and the two numerical hypotheses using the computed radius and diameter, then contradicts inequality of the permutation sets.",
+      "hypotheses": "The original graph is connected, the radius is strictly less than the diameter, and the diameter is at most two times the radius minus two. Connectedness and finiteness make both values finite. The feasible range starts at radius three, so extended-natural subtraction by two agrees with ordinary subtraction here.",
+      "nonvacuity": "The seven-vertex witness has eccentricities three at vertices zero, one, two, four, and five and four at vertices three and six. Its radius is three and its diameter is four. Paths along the cycle and the leaf edge give connectedness.",
+      "quantifiers": "For every finite vertex type and every simple graph on it, the implication asserts automorphism equality when connectedness and both inequalities hold.",
+      "scope_and_credit": "Alikhani and Soltani's clause (i) is on page 7. Trureturing's private theorem refutes_clauseI is the distinct fixed refutation for this implication. https://github.com/the-omega-institute/trureturing/blob/6e7df66903a10d1e0fc2abe4988c678c4aff1795/D5/S3/Combinatorics/Graph/Distances/AlikhaniSoltaniSquareAutomorphismRefutation.lean#L189-L193",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Radius two is excluded. Radius three is the smallest permitted radius. The diameter comparisons of clause (i) do not constrain this clause.",
+      "clause": "clause-ii",
+      "conclusion": "Under these hypotheses clause (ii) asserts equality of the same two vertex permutation sets. The pinned proof disproves that implication on the shared counterexample.",
+      "definitions": "Mathlib expresses bipartiteness by a valid coloring with two colors, equivalently assigning the vertices to two parts so each edge goes between the parts. Radius is again that of the original graph.",
+      "dependencies": "The pinned proof applies the second universal statement to the graph using the explicit bipartition, connectedness, and radius three. The same square automorphism gives the contradiction.",
+      "hypotheses": "The graph is connected and bipartite, and its radius is strictly greater than two. This clause imposes its own conditions on the universal graph variable.",
+      "nonvacuity": "In the counterexample, one part contains vertices zero, two, and four, and the other contains one, three, five, and six. Every edge goes between the parts. Its radius is three.",
+      "quantifiers": "Independently, for every finite vertex type and every simple graph on it, connectedness, bipartiteness, and radius greater than two imply the stated automorphism equality.",
+      "scope_and_credit": "Alikhani and Soltani's clause (ii) is on page 7. Trureturing's private theorem refutes_clauseII is the distinct fixed refutation for this implication. https://github.com/the-omega-institute/trureturing/blob/6e7df66903a10d1e0fc2abe4988c678c4aff1795/D5/S3/Combinatorics/Graph/Distances/AlikhaniSoltaniSquareAutomorphismRefutation.lean#L195-L198",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A counterexample to either component suffices to disprove the conjunction. Evidence that both fail comes from the two separate refutations, each with its own hypotheses supplied.",
+      "clause": "both-clauses",
+      "conclusion": "The public aggregate theorem proves the negation of the conjunction, and the separate refutations prove the negation of each implication individually.",
+      "definitions": "The conjunction asks for both implications. The pinned file uses the same two definitions of square and automorphism action and the same conditions in each universal clause.",
+      "dependencies": "The upstream proof certifies the shortest-path table by proving that every walk is at least its label length and constructing walks attaining the labels. It checks square adjacency under the permutation and exhibits a broken original edge. Each private refutation uses the resulting inequality. The public aggregate uses the two private refutations.",
+      "hypotheses": "Finiteness, simplicity and connectedness are shared conventions. The additional hypotheses are exactly those in the corresponding numbered part.",
+      "nonvacuity": "The same graph meets both sets of hypotheses. The permutation that swaps zero with one and three with four preserves adjacency in the square on all pairs while taking original edge zero–six to nonedge one–six.",
+      "quantifiers": "The target is the conjunction of two universally quantified implications. Each starts with its own vertex type and graph. A graph only needs to meet the hypotheses of a given clause for that clause to assert equality.",
+      "scope_and_credit": "The bibliography identifies the authors and both numbered claims in English and Simplified Chinese. The prior-solution citation points to both private source declarations and the public aggregate theorem in the pinned file. The general characterization is the preceding unnumbered question. https://arxiv.org/pdf/1604.03839v1#page=7 https://github.com/the-omega-institute/trureturing/blob/6e7df66903a10d1e0fc2abe4988c678c4aff1795/D5/S3/Combinatorics/Graph/Distances/AlikhaniSoltaniSquareAutomorphismRefutation.lean#L189-L204",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "14c83c2b8eb0f47ca2bc1bc0dd147fa16a987e61dd300a78effed6a6680a5b17",
+  "repository": "lean4human/L4H-20261217-221520-BD56-AlikhaniSoltaniSquareAutomorphismConjecture",
+  "reviewer_operation": "site-review-iBodoPx_xwH_NBCcY4X0T41ODZ1ZcxmpmkW1DaxZNAk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The official arXiv version-one PDF matches Original.txt byte for byte after layout text extraction, and the abstract record confirms the authors, title, and 13 April 2016 submission date. Section 1, pages 1–2, gives the finite simple graph conventions, the action on vertices, and the distance and graph power definitions. Section 2, page 7, states both inequalities in the conjecture exactly as represented and discusses the general characterization in a distinct preceding paragraph. FrozenREADME.md and FrozenTarget.lean byte-match their pinned GitHub paths, and Upstream.lean byte-matches the cited Trureturing commit. The embedded Lean in the submitted and bilingual admin records matches the frozen target byte for byte and has the recorded SHA-256 digest. The frozen English title, statement, source and assumptions match the submission, the stored content and the English preview. The Chinese title, statement, source and assumptions match the bilingual admin record and preserve the same hypotheses and conclusions. The registered open-question classification records the form of the source as posed. The cited refutations establish the mathematical outcome separately. The frozen repository's Lean target registry is empty at this awaiting-review revision. Both stored bibliography entries agree with the submission, including the Chinese author and proof locators and the prior-solution role. In the cited file the private refutations are at lines 189–193 and 195–198 and the public aggregate theorem is at lines 200–204. All fourteen supplied statement renders match fresh KaTeX 0.19.1 output, seven in each language. The equality, the exponent on the square, the strict lower comparison and inclusive upper comparison in clause (i), and the strict threshold in clause (ii) render correctly. The five inline assumption formula occurrences, two in English and three in Chinese, were also rendered and checked. An independent shortest-path computation confirmed the radius, diameter, bipartition, and square adjacency under the cited permutation on all twenty-one pairs of distinct vertices. Inspection of the pinned Lean source confirmed that the square, automorphism set, both quantified propositions, and their conjunction match the frozen definitions after unfolding the names. This source review and independent graph check were completed. A fresh local Lean kernel run could not be confirmed because the local Mathlib cache was incomplete.",
+  "source_digest": "0abd85ef4d12ce2eca878a3445d54b3a810740ae0d93fdc28c5b8163329b898b",
+  "target_id": "proposition"
+}
