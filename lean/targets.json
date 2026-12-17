@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-221520-BD56-AlikhaniSoltaniSquareAutomorphismConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "5498282bee29952dfdbb41abbf78a22923b5ef1e3d56e59af1884f05832d2252",
+      "source": {
+        "revision": "913a6e6ba6304c7a98d6ec1749341e99b6f2c25c",
+        "path": "README.md",
+        "sha256": "0abd85ef4d12ce2eca878a3445d54b3a810740ae0d93fdc28c5b8163329b898b",
+        "authors": [
+          "Saeid Alikhani",
+          "Samaneh Soltani"
+        ],
+        "locator": "arXiv:1604.03839v1, §2, Conjecture 2.17(i) and (ii), p. 7",
+        "prior_credit": "Saeid Alikhani and Samaneh Soltani posed both clauses of Conjecture 2.17. Trureturing’s Lean formalization refutes each clause separately using a six-cycle with one leaf attached. The graph satisfies both sets of hypotheses and its square admits a permutation that sends an original edge to a nonedge."
+      },
+      "reading": {
+        "en": {
+          "statement": "Alikhani and Soltani’s Conjecture 2.17 makes two claims about when $\\operatorname{Aut}(G)=\\operatorname{Aut}(G^2)$.\n\n(i) If $G$ is connected and its radius $r$ and diameter $d$ satisfy $r<d\\le 2r-2$, then the two automorphism groups are equal.\n\n(ii) If $G$ is connected and bipartite and has radius $r>2$, then the two automorphism groups are equal.",
+          "title": "Alikhani and Soltani’s Conjecture 2.17 on graph-square automorphisms",
+          "value": "The two clauses test different sufficient conditions for recovering the original automorphisms from the square. The same seven-vertex graph defeats both tests. The preceding unnumbered question asks for a characterization of all graphs with equality and is a separate problem."
+        },
+        "zh": {
+          "statement": "Alikhani 与 Soltani 的猜想 2.17 对 $\\operatorname{Aut}(G)=\\operatorname{Aut}(G^2)$ 提出了两条断言。\n\n(i) 若 $G$ 连通，且其半径 $r$ 与直径 $d$ 满足 $r<d\\le 2r-2$，则两个自同构群相等。\n\n(ii) 若 $G$ 是连通二部图且半径 $r>2$，则两个自同构群相等。",
+          "title": "Alikhani 与 Soltani 的猜想 2.17：图的平方的自同构",
+          "value": "两条断言分别提出了从平方图恢复原图自同构的充分条件。同一个七顶点图推翻了这两个条件。猜想之前的不编号问题要求刻画所有满足群相等的图，是一个独立问题。"
+        }
+      }
+    }
+  }
 }
