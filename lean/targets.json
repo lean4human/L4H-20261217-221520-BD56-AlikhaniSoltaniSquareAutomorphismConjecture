@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "5498282bee29952dfdbb41abbf78a22923b5ef1e3d56e59af1884f05832d2252",
-      "source": {
-        "revision": "913a6e6ba6304c7a98d6ec1749341e99b6f2c25c",
-        "path": "README.md",
-        "sha256": "0abd85ef4d12ce2eca878a3445d54b3a810740ae0d93fdc28c5b8163329b898b",
-        "authors": [
-          "Saeid Alikhani",
-          "Samaneh Soltani"
-        ],
-        "locator": "arXiv:1604.03839v1, §2, Conjecture 2.17(i) and (ii), p. 7",
-        "prior_credit": "Saeid Alikhani and Samaneh Soltani posed both clauses of Conjecture 2.17. Trureturing’s Lean formalization refutes each clause separately using a six-cycle with one leaf attached. The graph satisfies both sets of hypotheses and its square admits a permutation that sends an original edge to a nonedge."
-      },
       "reading": {
         "en": {
           "statement": "Alikhani and Soltani’s Conjecture 2.17 makes two claims about when $\\operatorname{Aut}(G)=\\operatorname{Aut}(G^2)$.\n\n(i) If $G$ is connected and its radius $r$ and diameter $d$ satisfy $r<d\\le 2r-2$, then the two automorphism groups are equal.\n\n(ii) If $G$ is connected and bipartite and has radius $r>2$, then the two automorphism groups are equal.",
@@ -36,7 +23,44 @@
           "title": "Alikhani 与 Soltani 的猜想 2.17：图的平方的自同构",
           "value": "两条断言分别提出了从平方图恢复原图自同构的充分条件。同一个七顶点图推翻了这两个条件。猜想之前的不编号问题要求刻画所有满足群相等的图，是一个独立问题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "In clause (i), radius equal to diameter is excluded and diameter equal to twice the radius minus two is included. The two inequalities force radius at least three. In clause (ii), radius exactly two is excluded and no diameter bound is imposed. Empty graphs are excluded by connectedness, and a one-vertex graph has radius and diameter zero, so neither clause has such a graph among its hypotheses. Square adjacency excludes each vertex paired with itself.",
+        "correspondence": {
+          "conclusion": "Each clause asserts equality of the two sets of automorphisms acting on the common vertex set. The frozen target asserts both universal implications. The fixed seven-vertex example disproves each one individually.",
+          "correspondence": "Each Lean clause quantifies over a finite vertex type and a simple graph before introducing that clause's own hypotheses. The first clause uses the extended diameter and radius, which are finite on the connected finite domain. The second uses the equivalent two-colorability condition for bipartiteness. Both compare sets of underlying permutations on the same type. The conjunction is outside the two universal quantifiers.",
+          "definitions": "The original graph and its square have the same vertices. Two distinct vertices are adjacent in the square precisely when their shortest path in the original graph has at most two edges. Each group consists of permutations that preserve and reflect adjacency in its graph. Radius is the minimum eccentricity, and diameter is the maximum, where eccentricity is the greatest shortest-path distance from a vertex.",
+          "hypotheses": "Each clause separately ranges over all finite simple graphs and assumes connectedness. Clause (i) further assumes that the radius is strictly below the diameter and the diameter is at most twice the radius minus two. Clause (ii) further assumes that the graph is bipartite and has radius strictly above two.",
+          "reviewer": "site-review-iBodoPx_xwH_NBCcY4X0T41ODZ1ZcxmpmkW1DaxZNAk",
+          "scope": "BD56 revision 1 concerns both numbered parts of Conjecture 2.17. The preceding unnumbered characterization asks which graphs have equality in general and is a separate question. The publication classifies the source as an open-question and tags its form as a conjecture, its source as a research paper, and its subject as graph theory. The prior-solution reference records the subsequent refutations.",
+          "source_statement": "Saeid Alikhani and Samaneh Soltani, Distinguishing number and distinguishing index of natural and fractional powers of graphs, arXiv:1604.03839v1, Section 2, Conjecture 2.17(i) and (ii), page 7. Section 1, pages 1 and 2 defines the graph conventions, permutation groups, shortest-path distance, eccentricity, radius, diameter, and graph powers. https://arxiv.org/pdf/1604.03839v1#page=7"
+        },
+        "dependencies": "The frozen target imports Mathlib's simple graph bipartite and diameter modules. The original definitions and conjecture are in Sections 1 and 2. At Trureturing commit 6e7df66903a10d1e0fc2abe4988c678c4aff1795, the separate proofs are refutes_clauseI on lines 189–193 and refutes_clauseII on lines 195–198. The public result theorem is on lines 200–204. https://github.com/the-omega-institute/trureturing/blob/6e7df66903a10d1e0fc2abe4988c678c4aff1795/D5/S3/Combinatorics/Graph/Distances/AlikhaniSoltaniSquareAutomorphismRefutation.lean#L189-L193 https://github.com/the-omega-institute/trureturing/blob/6e7df66903a10d1e0fc2abe4988c678c4aff1795/D5/S3/Combinatorics/Graph/Distances/AlikhaniSoltaniSquareAutomorphismRefutation.lean#L195-L198 https://github.com/the-omega-institute/trureturing/blob/6e7df66903a10d1e0fc2abe4988c678c4aff1795/D5/S3/Combinatorics/Graph/Distances/AlikhaniSoltaniSquareAutomorphismRefutation.lean#L200-L204",
+        "domains": "Each implication covers all nonempty finite connected simple graphs. The connectedness predicate supplies nonemptiness. Radius and diameter are measured in the original graph. Clause (i) allows any graph meeting its two inequalities, and clause (ii) allows any bipartite graph meeting its radius threshold.",
+        "evidence": {
+          "audit_sha256": "8a39dc28a8758f63270b8259a3f3b8f9711e6dde11f3fc06c2bc492a797f04d6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "14c83c2b8eb0f47ca2bc1bc0dd147fa16a987e61dd300a78effed6a6680a5b17"
+        },
+        "nonvacuity": "The six-cycle with a single leaf is connected and bipartite. It has radius three and diameter four, so it satisfies both clauses including equality in the upper bound of clause (i). The same vertex permutation adds a symmetry in its square and refutes both universal implications.",
+        "preparer": "site-publication-913a6e6ba6304c7a98d6ec1749341e99b6f2c25c",
+        "reviewer": "site-review-iBodoPx_xwH_NBCcY4X0T41ODZ1ZcxmpmkW1DaxZNAk",
+        "source_sha256": "0abd85ef4d12ce2eca878a3445d54b3a810740ae0d93fdc28c5b8163329b898b",
+        "target_digest": "5498282bee29952dfdbb41abbf78a22923b5ef1e3d56e59af1884f05832d2252"
+      },
+      "source": {
+        "authors": [
+          "Saeid Alikhani",
+          "Samaneh Soltani"
+        ],
+        "locator": "arXiv:1604.03839v1, §2, Conjecture 2.17(i) and (ii), p. 7",
+        "path": "README.md",
+        "prior_credit": "Saeid Alikhani and Samaneh Soltani posed both clauses of Conjecture 2.17. Trureturing’s Lean formalization refutes each clause separately using a six-cycle with one leaf attached. The graph satisfies both sets of hypotheses and its square admits a permutation that sends an original edge to a nonedge.",
+        "revision": "913a6e6ba6304c7a98d6ec1749341e99b6f2c25c",
+        "sha256": "0abd85ef4d12ce2eca878a3445d54b3a810740ae0d93fdc28c5b8163329b898b"
+      },
+      "state": "ready",
+      "target_digest": "5498282bee29952dfdbb41abbf78a22923b5ef1e3d56e59af1884f05832d2252"
     }
   }
 }
